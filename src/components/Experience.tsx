@@ -1,22 +1,16 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FaExternalLinkAlt, FaTimes } from 'react-icons/fa'
-import Image from 'next/image' // Import Image for logos
+import Image from 'next/image'
 
-// Define interfaces for experience data
 interface ExperienceItem {
-  icon?: React.ElementType; // Icon component (e.g., FaBuilding)
-  logoSrc?: string; // Or path to a logo image in /public
+  logoSrc?: string;
   title: string;
   company: string;
-  companyLink?: string;
   location: string;
   dates: string;
-  description: React.ReactNode | React.ReactNode[]; // Allow React nodes for styling (like bold text)
-  shortDescription?: React.ReactNode; // Optional short description for the card front
+  description: string;
   technologies?: string[];
   skills?: string[];
 }
@@ -26,408 +20,181 @@ interface ExperienceData {
   leadership: ExperienceItem[];
 }
 
-// Placeholder data - Replace with your actual experience
-// Example with logoSrc and description array:
 const experienceData: ExperienceData = {
   professional: [
     {
-      logoSrc: "/Interac.png",
-      title: 'Software Engineer Intern',
+      logoSrc: '/Interac.png',
+      title: 'Software Developer Intern',
       company: 'Interac Corp.',
-      location: 'Toronto, ON',
-      dates: 'Sep 2026 - Dec 2026',
-      shortDescription: 'Driving FinOps and cloud cost initiatives at Canada\'s national payment network, processing 7B+ transactions annually.',
-      description: [
-        <>Driving FinOps initiatives to reduce cloud spend and improve governance across <b>16,000+</b> AWS resources through serverless automation and policy-as-code enforcement.</>,
-        <>Developing a serverless AWS automation with Lambda, CloudWatch, API Gateway, and SSM to detect idle non-production ECS/RDS environments and surface Teams-based shutdown recommendations, with a POC projecting a <b>60–65%</b> reduction in non-prod compute costs at under <b>$10/month</b>.</>,
-        <>Automating tag governance at scale using Python (boto3), AWS Config, and Sentinel — flagging missing required tags, blocking non-compliant Terraform deployments through policy-as-code checks, and building bulk remediation tooling for existing non-compliant resources.</>,
-      ],
-      technologies: ['Python', 'AWS', 'Terraform', 'Agentic AI', 'Machine Learning', 'AWS Lambda', 'MLOps', 'CI/CD', 'Docker', 'Kubernetes'],
+      location: 'Toronto, ON · On-site',
+      dates: 'Sep 2026 – Dec 2026',
+      description: 'Cloud Ops — serverless FinOps automation to cut non-production compute costs by up to 65% across 16,000+ AWS resources.',
+      technologies: ['Python', 'AWS Lambda', 'CloudWatch', 'Boto3', 'Terraform', 'Sentinel', 'AWS Config'],
     },
     {
-      logoSrc: "/bmo.jpg",
+      logoSrc: '/bmo.jpg',
       title: 'Software Developer Intern',
       company: 'BMO',
       location: 'Toronto, ON',
-      dates: 'May 2026 - Aug 2026',
-      shortDescription: 'Modernizing CI/CD infrastructure and building AI-powered compliance tooling at one of North America\'s largest banks, managing $1.5T in assets.',
-      description: [
-        <>Modernized deployment infrastructure for a legacy banking application by migrating source control to Git and building a Jenkins, Ansible, and Kubernetes CI/CD pipeline to automate builds and deployments across environments.</>,
-        <>Built a proof-of-concept approval tool for client-facing materials like pitchbooks and sales decks using Databricks, Python, and SQL to validate client, product, and region requirements, with Azure OpenAI flagging potentially incomplete submissions and routing them to the right Compliance or Legal review queue.</>,
-      ],
-      technologies: ['Git', 'DevOps', 'CI/CD', 'Testing', 'Jenkins','Ansible','Apache Spark'],
+      dates: 'May 2026 – Aug 2026',
+      description: 'Market Data & Streaming — Java replay tool on EKS streaming 10,000+ Kafka price updates; regulatory disclosure POC in Databricks with Azure OpenAI.',
+      technologies: ['Java', 'Apache Kafka', 'Amazon EKS', 'Databricks', 'Azure OpenAI', 'Kubernetes'],
     },
     {
-      // icon: FaBuilding,
-      logoSrc: "/bmo.jpg",
-      title: 'SoftwareDeveloper Intern',
+      logoSrc: '/bmo.jpg',
+      title: 'Software Developer Intern',
       company: 'BMO',
-      location: 'Toronto, ON',
-      dates: 'May 2025 - Aug 2025',
-      shortDescription: 'Building Python automation and mainframe ETL pipelines at a bank serving 13M+ customers globally.',
-      description: [
-        <>Built an ETL pipeline using Python, SQL, Pandas, and PyPDF to extract and validate Book of Record account data into standardized PDF review packages, cutting manual data entry by <b>90%</b> and saving <b>15+ hours</b> per batch.</>,
-        <>Automated Excel reporting for business teams with an IBM Assembler and Python ETL pipeline that parses, validates, and transforms <b>1,000+</b> mainframe records into structured tables, reducing manual review by <b>40%</b>.</>,
-      ],
-      technologies: ['IBM Mainframe', 'Assembly', 'JCL', 'Python', 'Pandas', 'PyPDF'],
+      location: 'Toronto, ON · Hybrid',
+      dates: 'May 2025 – Aug 2025',
+      description: 'Modernization & Data Engineering — Python ETL pipeline for 1,000+ mainframe records; migrated CI/CD to Jenkins, Ansible, and Kubernetes.',
+      technologies: ['Python', 'Pandas', 'IBM Assembler', 'Jenkins', 'Ansible', 'Kubernetes', 'Git'],
     },
     {
-      logoSrc: "/momentummind_research_logo.jpg",
-      title: 'Web Developer Intern',
+      logoSrc: '/momentummind_research_logo.jpg',
+      title: 'Full Stack Developer Intern',
       company: 'MomentumMind',
       location: 'Remote',
-      dates: 'May 2024 - Aug 2024',
-      shortDescription: 'Built an end-to-end scalable web application with React and Node.js, featuring automated CI/CD pipelines and a real-time Stripe payment integration.',
-      description: [
-        <>Developed and deployed a scalable application using React, Tailwind CSS, and Node.js, implementing CI/CD workflows in GitHub Actions that cut deployment time by <b>45%</b> and minimized production errors.</>,
-        <>Designed and shipped a real-time payment system using Stripe Webhooks to automate billing status updates, reducing manual transaction verification by <b>10 hours</b> per week.</>,
-        <>Optimized PostgreSQL inventory queries and indexing strategies, integrating automated schema validation into CI/CD to prevent deployment errors and improve query execution speed by <b>25%</b>.</>
-      ],
-      technologies: ['React', 'Node.js', 'JavaScript', 'Tailwind CSS', 'PostgreSQL', 'Stripe', 'GitHub Actions', 'Agile'],
+      dates: 'May 2024 – Aug 2024',
+      description: 'Software & Data — React/Node.js payment automation with Stripe Webhooks, replacing 10 hrs/week of manual transaction verification.',
+      technologies: ['React', 'Node.js', 'Tailwind CSS', 'PostgreSQL', 'Stripe', 'GitHub Actions'],
     },
-
-    // Add more professional experiences here
   ],
   leadership: [
     {
-
-      logoSrc: "/wcs.jpg",
+      logoSrc: '/wcs.jpg',
       title: 'Project Manager',
       company: 'Western Cyber Society',
       location: 'London, ON',
-      dates: 'Oct 2024 - Apr 2026',
-      shortDescription: 'Directed a team of 5 developers in an agile environment to architect BankFrame, a full-stack banking simulator utilizing IBM Mainframe and RESTful APIs.',
-      description: [
-        <strong key="h1" data-header style={{ color: 'var(--foreground)' }}>2025-2026 Term (LendIQ):</strong>,
-        <>Leading a team of 5 in <b>Agile</b> for the development of a real-time credit risk evaluation platform on an IBM z/OS mainframe using zCX, integrating a <b>Node.js</b> frontend with a <b>FastAPI</b> backend and executing low-latency ML inference via an ONNX-hosted XGBoost model containerized using Docker.</>,
-        <>Implemented explainable AI using <b>SHAP</b> to provide feature-level transparency for credit decisions, persisting risk scores and explanations in <b>IBM Db2</b> to support auditability, compliance, and downstream analysis.</>,
-        <strong key="h2" data-header style={{ color: 'var(--foreground)', marginTop: '0.8rem', display: 'block' }}>2024-2025 Term (BankFrame):</strong>,
-        <>Led a team of 5 students to develop BankFrame, a replica of a top-five Canadian bank, utilizing <b>IBM Mainframe</b>, <b>IBM Db2</b>, Java, and RESTful APIs to implement secure accounts and efficient transaction processing.</>,
-        <>Developed a NoHup Python script to automate <b>IBM Db2</b> backups, ensuring zero downtime and eliminating the need for manual job requests.</>,
-        <hr></hr>,
-        <>Presented both BankFrame and LendIQ to industry partners including RBC, TD, BMO, CIBC, Scotiabank, Sun Life, IBM, and Morgan Stanley.</>
-      ],
-      technologies: ['Project Management', 'Agile', 'IBM z/OS', 'IBM Db2', 'Java', 'Python', 'Node.js', 'FastAPI', 'Docker', 'XGBoost', 'SHAP', 'ONNX', 'REST APIs'],
+      dates: 'Oct 2024 – Apr 2026',
+      description: 'Led a team of 5 to build a real-time credit risk platform (FastAPI + XGBoost + ONNX, <50ms latency) and a full-stack IBM z/OS banking simulator — presented to RBC, TD, BMO, IBM, and Morgan Stanley.',
+      technologies: ['FastAPI', 'XGBoost', 'ONNX', 'Docker', 'IBM Db2', 'SHAP', 'Node.js', 'Python'],
     },
-    // Add more leadership experiences here
     {
-      logoSrc: "/morrissette.jpg",
+      logoSrc: '/morrissette.jpg',
       title: 'Entrepreneurship Ambassador',
-      company: 'Morrissette Entrepreneurship Institute',
+      company: 'Morrissette Institute',
       location: 'London, ON',
-      dates: 'Oct 2024 - Mar 2025',
-      shortDescription: 'Spearheaded campus-wide entrepreneurial initiatives, driving student engagement through the strategic planning and execution of high-impact workshops and events.',
-      description: [
-        'Planned and executed a series of workshops and events to promote entrepreneurship and innovation.',
-        'Tracked Headcount and attendance for all events and brainstormed new ideas to promote entrepreneurship and innovation throughout campus',
-        'Demonstrated strong organizational, communication, and adaptability skills by planning events, managing logistics, ensuring smooth execution, and tracking participant engagement to optimize future events'
-
-      ],
+      dates: 'Oct 2024 – Mar 2025',
+      description: 'Planned and executed entrepreneurship workshops and events, tracking engagement and driving student participation across campus.',
       skills: ['Event Planning', 'Presenting', 'Organization', 'Communication'],
     },
   ],
 }
 
+const tabVariants = {
+  active: { backgroundColor: 'var(--surface-2)', color: 'var(--accent)', borderColor: 'var(--accent)' },
+  inactive: { backgroundColor: 'transparent', color: 'var(--text-muted)', borderColor: 'transparent' },
+}
+
+const listVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.07 } },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0 },
+}
 
 export default function Experience() {
   const [activeTab, setActiveTab] = useState<'professional' | 'leadership'>('professional')
-  const [modalIsOpen, setModalIsOpen] = useState(false);
-  const [selectedExperience, setSelectedExperience] = useState<ExperienceItem | null>(null);
-
-  const openModal = (experience: ExperienceItem) => {
-    setSelectedExperience(experience);
-    setModalIsOpen(true);
-  };
-
-  const closeModal = () => {
-    setModalIsOpen(false);
-    setSelectedExperience(null);
-  };
-
-  // Lock body scroll when modal is open
-  useEffect(() => {
-    if (modalIsOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [modalIsOpen]);
-
-  // Close on ESC key
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeModal(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  const activeExperiences = experienceData[activeTab]
-
-  const tabVariants = {
-    active: { backgroundColor: "var(--surface-2)", color: "var(--accent)", borderColor: "var(--accent)" },
-    inactive: { backgroundColor: "transparent", color: "var(--text-muted)", borderColor: "transparent" },
-  }
-
-  const contentVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { staggerChildren: 0.1 } },
-  }
 
   return (
     <section id="experience" className="pt-10 pb-20" style={{ background: 'var(--background)' }}>
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 max-w-4xl">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-4xl font-bold text-center mb-12" style={{ color: 'var(--foreground)' } as React.CSSProperties}
+          className="text-4xl font-bold text-center mb-12"
+          style={{ color: 'var(--foreground)' } as React.CSSProperties}
         >
-          Places I&apos;ve Worked
+          where i&apos;ve worked
         </motion.h2>
 
-        {/* Tabs - Reduced padding on mobile */}
-        <div className="flex justify-center mb-8">
+        {/* Tabs */}
+        <div className="flex justify-center mb-10">
           <div className="p-1 rounded-xl flex space-x-1" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
-            <motion.button
-              onClick={() => setActiveTab('professional')}
-              className="px-4 py-1 sm:px-6 sm:py-2 rounded-lg text-sm font-medium transition-colors border"
-              animate={activeTab === 'professional' ? 'active' : 'inactive'}
-              variants={tabVariants}
-              initial={false}
-            >
-              Professional
-            </motion.button>
-            <motion.button
-              onClick={() => setActiveTab('leadership')}
-              className="px-4 py-1 sm:px-6 sm:py-2 rounded-lg text-sm font-medium transition-colors border"
-              animate={activeTab === 'leadership' ? 'active' : 'inactive'}
-              variants={tabVariants}
-              initial={false}
-            >
-              Leadership
-            </motion.button>
+            {(['professional', 'leadership'] as const).map((tab) => (
+              <motion.button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className="px-5 py-1.5 rounded-lg text-sm font-medium transition-colors border capitalize"
+                animate={activeTab === tab ? 'active' : 'inactive'}
+                variants={tabVariants}
+                initial={false}
+              >
+                {tab}
+              </motion.button>
+            ))}
           </div>
         </div>
 
-        {/* Experience Cards */}
+        {/* 2-column grid */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeTab} // Re-trigger animation when tab changes
-            variants={contentVariants}
+            key={activeTab}
+            variants={listVariants}
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="space-y-8 max-w-4xl mx-auto"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
-            {activeExperiences.map((item, index) => (
+            {experienceData[activeTab].map((item, index) => (
               <motion.div
                 key={`${activeTab}-${index}`}
-                variants={contentVariants} // Inherit item animation
-                onClick={() => openModal(item)}
-                // MODIFIED: Stack layout vertically on small screens
-                className="p-4 sm:p-6 rounded-xl shadow-md flex flex-col sm:flex-row gap-4 sm:gap-6 items-center sm:items-start cursor-pointer transition-all duration-200"
+                variants={itemVariants}
+                className="rounded-xl p-5 flex flex-col justify-between"
                 style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
-                onMouseEnter={e => ((e.currentTarget as HTMLElement).style.borderColor = 'var(--accent)')}
-                onMouseLeave={e => ((e.currentTarget as HTMLElement).style.borderColor = 'var(--border)')}
               >
-                {/* Icon/Logo */}
-                <div className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center relative overflow-hidden pointer-events-none" style={{ background: 'var(--surface-2)', color: 'var(--accent)' }}>
-                  {item.logoSrc && <Image src={item.logoSrc} alt={`${item.company} logo`} fill style={{ objectFit: 'contain' }} />}
-                  {item.icon && !item.logoSrc && <item.icon size={24} />}
+                {/* Top row: number + arrow */}
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  {item.logoSrc && (
+                    <div
+                      className="rounded-md overflow-hidden relative"
+                      style={{ width: 44, height: 44, background: 'white', flexShrink: 0 }}
+                    >
+                      <Image src={item.logoSrc} alt={`${item.company} logo`} fill style={{ objectFit: 'contain' }} />
+                    </div>
+                  )}
                 </div>
 
-                {/* Details */}
-                <div className="flex-grow pointer-events-none w-full text-center sm:text-left"> {/* Ensure text aligns center when stacked */}
-                  <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start mb-2">
-                    <div className="mb-2 sm:mb-0">
-                      <h3 className="text-lg sm:text-xl font-semibold" style={{ color: 'var(--foreground)' }}>{item.title} @ <span style={{ color: 'var(--accent)' }} className="font-medium">{item.company}</span></h3>
-                      <p className="text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>{item.location} | {item.dates}</p>
-                    </div>
-                    <button
-                      onClick={(e) => { e.stopPropagation(); openModal(item); }}
-                      className="hidden sm:flex items-center gap-1 px-3 py-1 border rounded-md text-xs transition-colors pointer-events-auto" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }} onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.borderColor = 'var(--accent)'; el.style.color = 'var(--accent)'; }} onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.borderColor = 'var(--border)'; el.style.color = 'var(--text-muted)'; }}
-                    >
-                      <FaExternalLinkAlt /> Details
-                    </button>
-                  </div>
-                  <p className="text-sm mb-4" style={{ color: 'var(--text-muted)' }}>
-                    {item.shortDescription || (Array.isArray(item.description) ? item.description[0] : (typeof item.description === 'string' ? item.description.substring(0, 100) + (item.description.length > 100 ? '...' : '') : item.description))}
+                {/* Company + role */}
+                <div className="mb-3">
+                  <h3 className="text-base font-bold leading-tight mb-0.5" style={{ color: 'var(--foreground)' }}>
+                    {item.company}
+                  </h3>
+                  <p className="text-sm" style={{ color: 'var(--accent)' }}>
+                    {item.title}
                   </p>
-                  <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
-                    {(item.technologies || item.skills || []).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded-full text-xs border" style={{ background: 'var(--surface-2)', color: 'var(--text-muted)', borderColor: 'var(--border)' }}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <button
-                    onClick={(e) => { e.stopPropagation(); openModal(item); }}
-                    className="sm:hidden mt-3 inline-flex items-center gap-1 px-3 py-1 border rounded-md text-xs transition-colors pointer-events-auto" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
-                  >
-                    <FaExternalLinkAlt /> Details
-                  </button>
                 </div>
+
+                {/* Dates + location */}
+                <p className="text-xs mb-3" style={{ color: 'var(--text-muted)' }}>
+                  {item.dates} · {item.location}
+                </p>
+
+                {/* Short description */}
+                <p className="text-sm leading-relaxed mb-4 flex-1" style={{ color: 'var(--text-muted)' }}>
+                  {item.description}
+                </p>
+
+                {/* Technologies */}
+                {(item.technologies || item.skills) && (
+                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                    <span style={{ color: 'var(--accent)', fontWeight: 500 }}>
+                      {item.technologies ? 'technologies used:' : 'skills:'}
+                    </span>{' '}
+                    {(item.technologies || item.skills || []).join(', ')}
+                  </p>
+                )}
               </motion.div>
             ))}
           </motion.div>
         </AnimatePresence>
       </div>
-
-      {/* ── Centered modal overlay (no portal, just fixed positioning) ── */}
-      {modalIsOpen && selectedExperience && (
-        <div
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100%',
-            height: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'rgba(0,0,0,0.82)',
-            zIndex: 9999,
-            padding: '1rem',
-            boxSizing: 'border-box' as const,
-          }}
-          onClick={closeModal}
-        >
-          <div
-            onClick={e => e.stopPropagation()}
-            style={{
-              width: '100%',
-              maxWidth: '560px',
-              maxHeight: '85vh',
-              display: 'flex',
-              flexDirection: 'column' as const,
-              background: 'var(--surface)',
-              border: '1px solid var(--border)',
-              borderRadius: '16px',
-              overflow: 'hidden',
-              boxShadow: '0 32px 80px rgba(0,0,0,0.6)',
-            }}
-          >
-            {/* Header — always visible */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '1rem',
-                padding: '1.25rem 1.5rem',
-                borderBottom: '1px solid var(--border)',
-                flexShrink: 0,
-              }}
-            >
-              {selectedExperience.logoSrc && (
-                <div style={{ width: 48, height: 48, position: 'relative' as const, background: 'white', borderRadius: 8, overflow: 'hidden', flexShrink: 0 }}>
-                  <Image src={selectedExperience.logoSrc} alt={`${selectedExperience.company} logo`} fill style={{ objectFit: 'contain' }} />
-                </div>
-              )}
-              {selectedExperience.icon && !selectedExperience.logoSrc && (
-                <div style={{ width: 48, height: 48, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--surface-2)', color: 'var(--accent)', flexShrink: 0 }}>
-                  <selectedExperience.icon size={24} />
-                </div>
-              )}
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--foreground)', lineHeight: 1.3 }}>
-                  {selectedExperience.title} @ <span style={{ color: 'var(--accent)' }}>{selectedExperience.company}</span>
-                </h3>
-                <p style={{ margin: '0.25rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  {selectedExperience.location} · {selectedExperience.dates}
-                </p>
-                {selectedExperience.companyLink && (
-                  <a href={selectedExperience.companyLink} target="_blank" rel="noopener noreferrer"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 4, fontSize: '0.75rem', color: 'var(--accent)', textDecoration: 'none' }}>
-                    Visit Company <FaExternalLinkAlt size={9} />
-                  </a>
-                )}
-              </div>
-              <button
-                onClick={closeModal}
-                aria-label="Close"
-                style={{
-                  flexShrink: 0, width: 32, height: 32, borderRadius: '50%',
-                  border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  background: 'var(--surface-2)', color: 'var(--text-muted)', transition: 'color 0.15s',
-                }}
-                onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = 'var(--foreground)')}
-                onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}
-              >
-                <FaTimes size={13} />
-              </button>
-            </div>
-
-            {/* Body — scrollable */}
-            <div style={{ overflowY: 'auto' as const, padding: '1.25rem 1.5rem', flex: 1 }}>
-              <div style={{ marginBottom: '1.25rem' }}>
-                <h4 style={{ margin: '0 0 0.75rem', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'var(--accent)' }}>
-                  Description
-                </h4>
-                <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column' as const, gap: '0.6rem' }}>
-                  {(Array.isArray(selectedExperience.description) ? selectedExperience.description : [selectedExperience.description]).map((point, i) => {
-                    const isHeader = typeof point === 'object' && point !== null && (point as any)?.props?.['data-header'];
-                    const isDivider = typeof point === 'object' && point !== null && (point as any)?.type === 'hr';
-                    const hideBullet = isHeader || isDivider;
-                    return (
-                      <li key={i} style={{ display: 'flex', gap: hideBullet ? '0' : '0.6rem', fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--text-muted)' }}>
-                        {!hideBullet && <span style={{ marginTop: 7, width: 6, height: 6, borderRadius: '50%', background: 'var(--accent)', flexShrink: 0 }} />}
-                        <div style={{ width: '100%' }}>{point}</div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-              {(selectedExperience.technologies || selectedExperience.skills) && (
-                <div>
-                  <h4 style={{ margin: '0 0 0.75rem', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'var(--accent)' }}>
-                    {selectedExperience.technologies ? 'Technologies' : 'Skills'}
-                  </h4>
-                  <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: '0.4rem' }}>
-                    {(selectedExperience.technologies || selectedExperience.skills || []).map(tech => (
-                      <span key={tech} style={{ padding: '0.2rem 0.7rem', borderRadius: 999, fontSize: '0.75rem', fontWeight: 500, background: 'var(--surface-2)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }
-
-// Add basic modal styles to globals.css or here if preferred
-// Example (add to globals.css for better organization):
-/*
-.ModalOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.75);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ModalContent {
-  position: relative;
-  max-width: 600px;
-  width: 90%;
-  background: #1a1a1a; // Dark background for modal
-  padding: 2rem;
-  border-radius: 8px;
-  outline: none;
-  border: 1px solid #333;
-  color: #fff; 
-}
-*/ 
